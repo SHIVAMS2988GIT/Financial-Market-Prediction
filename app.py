@@ -6,9 +6,9 @@ from prophet.plot import plot_plotly
 from plotly import graph_objs as go
 from datetime import date
 
-# ---------------------------
+
 # Phase 1: Title & Inputs
-# ---------------------------
+
 st.set_page_config(page_title="📈 Stock Market Analysis", layout="wide")
 st.title("📊 Stock Market Analysis & Forecasting App")
 
@@ -24,9 +24,9 @@ start_date = st.sidebar.date_input("Start Date", value=pd.to_datetime("2015-01-0
 end_date = st.sidebar.date_input("End Date", value=date.today())
 forecast_years = st.sidebar.slider("Years of Prediction:", 1, 4, 1)
 
-# ---------------------------
+
 # Phase 2: Data Loading
-# ---------------------------
+
 @st.cache_data
 def load_data(ticker):
     df = yf.download(ticker, start=start_date, end=end_date)
@@ -39,9 +39,9 @@ for ticker in tickers:
     st.subheader(f"📥 Raw data for {ticker}")
     st.write(all_data[ticker].head())
 
-# ---------------------------
+
 # Phase 3: Visualization
-# ---------------------------
+
 for ticker in tickers:
     st.subheader(f"📊 Closing Price of {ticker}")
     fig = go.Figure()
@@ -49,9 +49,9 @@ for ticker in tickers:
     fig.layout.update(title=f"{ticker} Closing Price", xaxis_rangeslider_visible=True)
     st.plotly_chart(fig, use_container_width=True)
 
-# ---------------------------
+
 # Phase 4: Forecasting
-# ---------------------------
+
 for ticker in tickers:
     st.subheader(f"🔮 Forecast for {ticker}")
 
@@ -78,7 +78,7 @@ for ticker in tickers:
     fig_forecast = plot_plotly(model, forecast)
     st.plotly_chart(fig_forecast, use_container_width=True)
 
-# ---------------------------
+
 # Phase 5: Conclusion
-# ---------------------------
+
 st.success("🎉 Analysis Completed! Select different stocks or dates from the sidebar to explore more.")
