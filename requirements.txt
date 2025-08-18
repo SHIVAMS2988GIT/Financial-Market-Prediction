@@ -1,1 +1,1 @@
-streamlit\nyfinance\nprophet\nplotly\npandas
+streamlit\nyfinance\nprophet==1.1.5\nplotly\npandas\ncmdstanpy==1.2.4
